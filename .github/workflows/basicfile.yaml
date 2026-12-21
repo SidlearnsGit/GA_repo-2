@@ -1,14 +1,14 @@
-name: New workflow  created for another event
-on: push
-jobs:
-  job-01:  
-    runs-on: ubuntu-latest
-    steps:
-      - name: installing dependencies
-        run: npm ci
-      - name: run tests
-        run: npm run test
-      - name: build application
-        run: npm run build
-      - name: final output
-        run: echo "Deployment successful"
+# name: New workflow  created for another event
+# on: push
+# jobs:
+#   job-01:  
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: installing dependencies
+#         run: npm ci
+#       - name: run tests
+#         run: npm run test
+#       - name: build application
+#         run: npm run build
+#       - name: final output
+#         run: echo "Deployment successful"
