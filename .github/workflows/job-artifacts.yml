@@ -1,0 +1,23 @@
+name: job artifacts workflow
+on:
+  push:
+    branches: 
+      - master
+jobs:
+  artifact_job:
+      runs-on: ubuntu-latest
+      steps:
+        - name: get code
+          run: actions/checkout@v7
+        - name: install dependencies
+          run: npm ci
+        - name: run test
+          run: npm test
+        - name: building and uploading artifacts
+          uses: actions/upload-artifact@v4
+          with:
+            path: 
+              - dist
+              - package.json
+        - name: build application
+          run: npm run build
