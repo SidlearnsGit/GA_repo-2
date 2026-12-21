@@ -1,5 +1,5 @@
 name: New workflow  created for another event
-on: push
+on: [push,workflow_dispatch]
 jobs:
   test:  
     runs-on: ubuntu-latest
