@@ -1,10 +1,10 @@
-name: job artifacts workflow
+name: dependency caching
 on:
   push:
     branches: 
       - master
 jobs:
-  artifact_job:
+  dependency_cache:
       runs-on: ubuntu-latest
       outputs:
         name-of-output: ${{steps.job_output.outputs.output-file_name}}
@@ -32,7 +32,7 @@ jobs:
             path: |
                 dist
                 package.json
-  download_artifact-jobs:
+  dependency_cache-2:
       needs: artifact_job
       runs-on: ubuntu-latest
       steps:
