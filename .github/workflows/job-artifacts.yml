@@ -11,8 +11,8 @@ jobs:
           uses: actions/checkout@v7
         - name: install dependencies
           run: npm ci
-        - name: run test
-          run: npm test
+        # - name: run test
+        #   run: npm test
         - name: build application
           run: npm run build
         - name: building and uploading artifacts
@@ -22,3 +22,18 @@ jobs:
             path: |
                 dist
                 package.json
+  download_artifact-jobs:
+      needs: artifact_job
+      runs-on: ubuntu-latest
+      steps:
+        - name: get code
+          uses: actions/checkout@v7
+        - name: install dependencies
+          run: npm ci
+        - name: run tests
+          run: npm test
+        - name: downloading artifacts
+          uses: actions/download-artifact@v4
+          with:
+            - name: files
+              run: ls             
