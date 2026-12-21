@@ -35,5 +35,6 @@ jobs:
         - name: downloading artifacts
           uses: actions/download-artifact@v4
           with:
-            - name: files
-              run: ls             
+              name: files
+        - name: run commands to list doenloaded artifacts
+          run: ls             
