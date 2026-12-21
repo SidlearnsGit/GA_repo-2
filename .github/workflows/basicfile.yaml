@@ -19,6 +19,7 @@ jobs:
       - name: final output
         run: echo "Deployment successful"
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: installing code
