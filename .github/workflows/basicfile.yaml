@@ -4,6 +4,8 @@ jobs:
   job-01:  
     runs-on: ubuntu-latest
     steps:
+      - name: installing code
+        uses: actions/checkout@v7
       - name: installing dependencies
         run: npm ci
       - name: run tests
