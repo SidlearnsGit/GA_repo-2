@@ -18,6 +18,6 @@ jobs:
           with:
             path: 
               - dist
-              - package.json
+                package.json
         - name: build application
           run: npm run build
