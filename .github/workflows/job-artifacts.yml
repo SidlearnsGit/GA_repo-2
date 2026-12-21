@@ -13,6 +13,8 @@ jobs:
           run: npm ci
         - name: run test
           run: npm test
+        - name: build application
+          run: npm run build
         - name: building and uploading artifacts
           uses: actions/upload-artifact@v4
           with:
@@ -20,5 +22,3 @@ jobs:
             path: |
                 dist
                 package.json
-        - name: build application
-          run: npm run build
