@@ -1,0 +1,57 @@
+name: job artifacts workflow
+on:
+  push:
+    branches: 
+      - master
+jobs:
+  artifact_job:
+      runs-on: ubuntu-latest
+      outputs:
+        name-of-output: ${{steps.job_output.outputs.output-file_name}}
+      steps:
+        - name: get code
+          uses: actions/checkout@v7
+        - name: caching dependencies
+          uses: actions/cache@v4
+          with:
+            path: ~./npm
+            key: ${{hashfiles('**/package-lock.json')}}
+        - name: install dependencies
+          run: npm ci
+        # - name: run test
+        #   run: npm test
+        - name: build application
+          run: npm run build
+        - name: outputs of jobs
+          id: job_output
+          run: find dist/assets/*.js -type f -execdir echo "output-file_name={}" >> "$GITHUB_OUTPUT" ';'
+        - name: building and uploading artifacts
+          uses: actions/upload-artifact@v4
+          with:
+            name: files
+            path: |
+                dist
+                package.json
+  download_artifact-jobs:
+      needs: artifact_job
+      runs-on: ubuntu-latest
+      steps:
+        - name: get code
+          uses: actions/checkout@v7
+        - name: caching dependencies
+          uses: actions/cache@v4
+          with:
+            path: ~./npm
+            key: ${{hashfiles('**/package-lock.json')}}
+        - name: install dependencies
+          run: npm ci
+        - name: run tests
+          run: npm test
+        - name: downloading artifacts
+          uses: actions/download-artifact@v4
+          with:
+              name: files
+        - name: run commands to list doenloaded artifacts
+          run: ls      
+        - name: checking the job output 
+          run: echo "${{needs.artifact_job.outputs.name-of-output}}"       
