@@ -35,4 +35,4 @@ jobs:
       - name: final output
         run: echo "Deployment successful"
       - name: get coontext
-        run: echo "${{github}}"
+        run: echo "${{ toJSON(github) }}"
