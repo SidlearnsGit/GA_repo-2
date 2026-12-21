@@ -6,6 +6,8 @@ on:
 jobs:
   artifact_job:
       runs-on: ubuntu-latest
+      outputs:
+        name-of-output: ${{steps.job_output.outputs.output-file_name}}
       steps:
         - name: get code
           uses: actions/checkout@v7
@@ -15,6 +17,9 @@ jobs:
         #   run: npm test
         - name: build application
           run: npm run build
+        - name: outputs of jobs
+          id: job_output
+          run: find dist/assets/*.js -type f -execdir echo "output-file_name={} >> '$GITHUB_OUTPUT'" ';'
         - name: building and uploading artifacts
           uses: actions/upload-artifact@v4
           with:
@@ -37,4 +42,6 @@ jobs:
           with:
               name: files
         - name: run commands to list doenloaded artifacts
-          run: ls             
+          run: ls      
+        - name: checking the job output 
+          run: echo "${{jobs.artifact_job.outputs.name-of-output}}"       
