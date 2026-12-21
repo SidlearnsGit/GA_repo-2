@@ -34,3 +34,5 @@ jobs:
         run: npm run build
       - name: final output
         run: echo "Deployment successful"
+      - name: get coontext
+        run: echo "${{github}}"
