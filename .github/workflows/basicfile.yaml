@@ -6,6 +6,10 @@ jobs:
     steps:
       - name: installing code
         uses: actions/checkout@v7
+      - name: installing node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: installing dependencies
         run: npm ci
       - name: run tests
