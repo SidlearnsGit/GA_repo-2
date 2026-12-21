@@ -33,7 +33,7 @@ jobs:
                 dist
                 package.json
   dependency_cache-2:
-      needs: artifact_job
+      needs: dependency_cache
       runs-on: ubuntu-latest
       steps:
         - name: get code
@@ -54,4 +54,4 @@ jobs:
         - name: run commands to list doenloaded artifacts
           run: ls      
         - name: checking the job output 
-          run: echo "${{needs.artifact_job.outputs.name-of-output}}"       
+          run: echo "${{needs.dependency_cache.outputs.name-of-output}}"       
