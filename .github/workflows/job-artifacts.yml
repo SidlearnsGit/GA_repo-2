@@ -5,7 +5,6 @@ on:
       - master
 jobs:
   artifact_job:
-      id: jobs_id
       runs-on: ubuntu-latest
       outputs:
         name-of-output: ${{steps.job_output.outputs.output-file_name}}
@@ -45,4 +44,4 @@ jobs:
         - name: run commands to list doenloaded artifacts
           run: ls      
         - name: checking the job output 
-          run: echo "${{jobs.jobs_id.outputs.name-of-output}}"       
+          run: echo "${{needs.artifact_job.outputs.name-of-output}}"       
