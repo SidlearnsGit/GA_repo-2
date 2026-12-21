@@ -18,6 +18,8 @@ jobs:
       #   run: npm run build
       - name: final output
         run: echo "Deployment successful"
+      - name: get job context
+        run: echo "${{ toJSON(job) }}"
   build:
     needs: test
     runs-on: ubuntu-latest
@@ -34,5 +36,7 @@ jobs:
         run: npm run build
       - name: final output
         run: echo "Deployment successful"
-      - name: get coontext
+      - name: get workflow context
         run: echo "${{ toJSON(github) }}"
+      - name: get job context
+        run: echo "${{ toJSON(job) }}"
