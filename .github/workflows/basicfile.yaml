@@ -11,6 +11,6 @@ jobs:
       - name: run tests
         run: npm test
       - name: build application
-        run: npm build
+        run: npm run build
       - name: final output
         run: echo "Deployment successful"
