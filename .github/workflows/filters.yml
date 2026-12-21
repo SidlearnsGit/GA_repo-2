@@ -1,0 +1,36 @@
+name: event filters workflow.
+on:
+    push:
+      branches:
+        - master
+        - dev
+      path: 
+        - ' .github/workflows/* '
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:  
+      - name: get code
+        uses: actions/checkout@v7
+      - name: install nodeJS into runner
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 24
+      - name: install dependencies
+        run: npm ci
+      - name: run tests
+        run: npm test
+  build:
+   needs: test
+   runs-on: ubuntu-latest
+   steps:
+      - name: get code
+        uses: actions/checkout@v7
+      - name: install nodeJS software
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 24
+      - name: install dependencies
+        run: npm ci
+      - name: build
+        run: npm run build
