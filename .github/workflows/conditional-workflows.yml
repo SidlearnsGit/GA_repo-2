@@ -14,7 +14,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: caching the dependencies
+      - name: caching the dependencies modules
         id: cache_id
         uses: actions/cache@v4
         with:
