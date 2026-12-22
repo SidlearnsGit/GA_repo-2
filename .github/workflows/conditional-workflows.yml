@@ -17,12 +17,12 @@ jobs:
       - name: install nodejs software
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: ${{matrix.node-versions}}
       - name: caching the dependencies modules
         id: cache_id
         uses: actions/cache@v4
         with:
-          path: ~/.npm
+          path: node_modules
           key: npm-${{hashfiles('**/package-lock.json')}}
       - name: install dependencies
         if: ${{steps.cache_id.outputs.cache-hit == 'false'}}
