@@ -25,15 +25,14 @@ jobs:
           path: node_modules
           key: modules-${{hashfiles('**/package-lock.json')}}
       - name: install dependencies
-        # if: ${{steps.cache_id.outputs.cache-hit == 'false'}}
+        if: ${{steps.cache_id.outputs.cache-hit == 'false'}}
         run: npm ci
       - name: run test
         id: test-id
         run: npm test
         # continue-on-error: true
-        # if: ${{steps.test-id.outcome != 'failure'}}
       - name: build application
-        
+        if: ${{steps.test-id.outcome != 'failure'}}
         run: npm run build
       - name: uploading artifacts
         uses: actions/upload-artifact@v4
