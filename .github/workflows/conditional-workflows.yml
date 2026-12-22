@@ -1,0 +1,37 @@
+name: conditional workflow
+on: 
+  push: 
+    - master
+    - dev
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get code
+        uses: actions/checkout@v7
+      - name: install nodejs software
+        uses: actions/setup-node@v4x
+        with:
+          node-version: 24
+      - name: caching the dependencies
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: ${{hashfiles('**/package-lock.json')}}
+      - name: install dependencies
+        run: npm ci
+      - name: run test
+        id: test-id
+        run: npm test
+        if: ${{steps.test-id.outcome == 'failure'}}
+      - name: build application
+        run: npm run build
+      - name: uploading artifacts
+        uses: actions/upload-artifacts@v4
+        with: 
+          name: uploaded-artifacts
+          path: |
+           dist
+           package.json
+        
+
