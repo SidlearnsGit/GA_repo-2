@@ -5,11 +5,11 @@ on:
     - master
     - dev
 jobs:
-  strategy:
-   matrix:
-    os-version: [ubuntu-latest,windows-latest]
-    node-versions: [14,20,22]
   test:
+    strategy:
+     matrix:
+      os-version: [ubuntu-latest,windows-latest]
+      node-versions: [14,20,22]
     runs-on: ${{matrix.os-version}}
     steps:
       - name: get code
