@@ -30,7 +30,7 @@ jobs:
       - name: run test
         id: test-id
         run: npm test
-        if: failure() || ${{ steps.test-id.outcome}} != 'failure'
+        if: ${{ failure() || steps.test-id.outcome }} != 'failure'
         # continue-on-error: true
       - name: build application
         run: npm run build
