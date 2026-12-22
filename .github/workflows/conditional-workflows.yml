@@ -28,7 +28,7 @@ jobs:
       - name: build application
         run: npm run build
       - name: uploading artifacts
-        uses: actions/upload-artifacts@v4
+        uses: actions/upload-artifact@v4
         with: 
           name: uploaded-artifacts
           path: |
