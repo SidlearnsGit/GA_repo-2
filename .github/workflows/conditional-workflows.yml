@@ -31,8 +31,9 @@ jobs:
         id: test-id
         run: npm test
         # continue-on-error: true
+        if: steps.test-id.outcome == 'failure'
       - name: build application
-        if: steps.test-id.outcome != 'true'
+        
         run: npm run build
       - name: uploading artifacts
         uses: actions/upload-artifact@v4
