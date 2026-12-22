@@ -4,9 +4,13 @@ on:
    branches:
     - master
     - dev
+strategy:
+  matrix:
+    os-version: [ubuntu-latest,windows-latest]
+    node-versions: [14,20,22]
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{matrix.os-version}}
     steps:
       - name: get code
         uses: actions/checkout@v7
