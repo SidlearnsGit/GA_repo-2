@@ -30,9 +30,9 @@ jobs:
       - name: run test
         id: test-id
         run: npm test
+        if: ${{ failure() || steps.test-id.outcome != 'failure' }}
         # continue-on-error: true
       - name: build application
-        if: ${{ failure() || steps.test-id.outcome != 'failure' }}
         run: npm run build
       - name: uploading artifacts
         uses: actions/upload-artifact@v4
