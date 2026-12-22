@@ -10,6 +10,12 @@ jobs:
      matrix:
       os-version: [ubuntu-latest,windows-latest]
       node-versions: [14,20,22]
+      include:
+        os-version: windows-latest
+        node-versions: 24
+      exclude:  
+        os-version: [ubuntu-latest,windows-latest]
+        node-versions: 14
     runs-on: ${{matrix.os-version}}
     steps:
       - name: get code
