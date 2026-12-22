@@ -5,7 +5,7 @@ on:
     - master
     - dev
 jobs:
-  test:
+  test-1:
     strategy:
      matrix:
       os-version: [ubuntu-latest,windows-latest]
@@ -22,8 +22,8 @@ jobs:
         id: cache_id
         uses: actions/cache@v4
         with:
-          path: node_modules
-          key: ${{hashfiles('**/package-lock.json')}}
+          path: ~/.npm
+          key: npm-${{hashfiles('**/package-lock.json')}}
       - name: install dependencies
         if: ${{steps.cache_id.outputs.cache-hit == 'false'}}
         run: npm ci
