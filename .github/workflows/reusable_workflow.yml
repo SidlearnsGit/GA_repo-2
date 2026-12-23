@@ -1,0 +1,47 @@
+name: reusable workflow
+on: workflow_call
+jobs: 
+  deploy:
+    strategy:
+     matrix:
+      os-version: [ubuntu-latest,windows-latest]
+      node-versions: [14,20,22]
+      include:
+        - os-version: windows-latest
+          node-versions: 24
+      exclude:  
+        - os-version: windows-latest
+          node-versions: 14
+        - os-version: ubuntu-latest
+          node-versions: 14
+    runs-on: ${{matrix.os-version}}
+    steps:
+      - name: get code
+        uses: actions/checkout@v7
+      - name: install nodejs software
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{matrix.node-versions}}
+      - name: caching the dependencies modules
+        id: cache_id
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: modules-${{hashfiles('**/package-lock.json')}}
+      - name: install dependencies
+        if: steps.cache_id.outputs.cache-hit != 'true'
+        run: npm ci
+      - name: run test
+        id: test-id
+        run: npm test
+        # continue-on-error: true
+        if: steps.test-id.outcome == 'failure'
+      - name: build application 
+        run: npm run build
+      - name: uploading artifacts
+        uses: actions/upload-artifact@v4
+        with: 
+          name: uploaded-artifacts
+          path: |
+           dist
+           package.json
