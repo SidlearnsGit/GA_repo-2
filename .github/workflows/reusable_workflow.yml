@@ -5,7 +5,7 @@ jobs:
     strategy:
      matrix:
       os-version: [ubuntu-latest,windows-latest]
-      node-versions: 22
+      node-versions: [22]
       include:
         - os-version: windows-latest
           node-versions: 24
