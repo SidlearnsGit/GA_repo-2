@@ -49,7 +49,7 @@ jobs:
       uses: ./.github/workflows/reusable_workflow.yml
       with: 
         input-one: uploaded-artifacts
-        input-02: modules-${{hashfiles('**/package-lock.json')}}
+        input-02: "modules-${{hashfiles('**/package-lock.json')}}"
 
         
 
