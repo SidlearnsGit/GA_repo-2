@@ -1,5 +1,13 @@
 name: reusable workflow
-on: workflow_call
+on: 
+  workflow_call:
+    inputs:
+     input-one:
+       description: passing the caller workflow inputs
+       required: false
+       type: string
+       default: dist-files 
+
 jobs: 
   deploy:
     strategy:
@@ -36,5 +44,6 @@ jobs:
       - name: downloading artifacts
         uses: actions/download-artifact@v4
         with: 
-          name: uploaded-artifacts
-          
+          name: ${{inputs.input-one}}
+      - name: output input values
+        run: ls          
