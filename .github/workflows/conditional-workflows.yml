@@ -5,10 +5,7 @@ on:
     - master
     - dev
 jobs:
-  another-job:
-      uses: ./.github/workflows/reusable_workflow.yml
   test-1:
-    needs: another-job
     strategy:
      matrix:
       os-version: [ubuntu-latest,windows-latest]
@@ -47,5 +44,8 @@ jobs:
           path: |
            dist
            package.json
+  another-job:
+      uses: ./.github/workflows/reusable_workflow.yml
+      
         
 
