@@ -7,6 +7,11 @@ on:
        required: false
        type: string
        default: dist-files 
+     input-02: 
+      description: passing the caller workflow code input
+      required: true
+      type: string
+      
 
 jobs: 
   deploy:
@@ -20,7 +25,7 @@ jobs:
     runs-on: ${{matrix.os-version}}
     steps:
       - name: get code
-        uses: actions/checkout@v7
+        uses: ${{inputs.input-02}}
       - name: install nodejs software
         uses: actions/setup-node@v4
         with:
