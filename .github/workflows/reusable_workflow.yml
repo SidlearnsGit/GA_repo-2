@@ -8,7 +8,7 @@ on:
        type: string
        default: dist-files 
      input-02: 
-      description: passing the caller workflow code input
+      description: passing the cache dependency key as input.
       required: true
       type: string
       
@@ -25,7 +25,7 @@ jobs:
     runs-on: ${{matrix.os-version}}
     steps:
       - name: get code
-        uses: ${{inputs.input-02}}
+        uses: actions/checkout@v7
       - name: install nodejs software
         uses: actions/setup-node@v4
         with:
@@ -35,7 +35,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: node_modules
-          key: modules-${{hashfiles('**/package-lock.json')}}
+          key: ${{inputs.input-02}}
       - name: install dependencies
         if: steps.cache_id.outputs.cache-hit != 'true'
         run: npm ci
