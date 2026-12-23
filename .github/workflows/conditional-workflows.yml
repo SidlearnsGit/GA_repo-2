@@ -8,17 +8,13 @@ jobs:
   another-job:
       uses: ./.github/workflows/reusable_workflow.yml
   test-1:
+    needs: another-job
     strategy:
      matrix:
       os-version: [ubuntu-latest,windows-latest]
-      node-versions: [14,20,22]
-      include:
-        - os-version: windows-latest
-          node-versions: 24
+      node-versions: [14,20]
       exclude:  
         - os-version: windows-latest
-          node-versions: 14
-        - os-version: ubuntu-latest
           node-versions: 14
     runs-on: ${{matrix.os-version}}
     steps:
