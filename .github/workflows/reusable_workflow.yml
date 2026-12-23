@@ -2,11 +2,11 @@ name: reusable workflow
 on: workflow_call
 jobs: 
   deploy:
-    # strategy:
-    #  matrix:
-    #   os-version: [ubuntu-latest,windows-latest]
-    #   node-versions: [22]
-    include:
+    strategy:
+      matrix:
+       #   os-version: [ubuntu-latest,windows-latest]
+      #   node-versions: [22]
+       include:
         - os-version: windows-latest
           node-versions: 24
     runs-on: ${{matrix.os-version}}
