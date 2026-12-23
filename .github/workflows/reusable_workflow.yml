@@ -35,7 +35,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: node_modules
-          key: ${{inputs.input-02}}
+          key: ${{inputs.input-02}}-${{hashfiles('**/package-lock.json')}}
       - name: install dependencies
         if: steps.cache_id.outputs.cache-hit != 'true'
         run: npm ci
