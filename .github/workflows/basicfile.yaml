@@ -7,7 +7,7 @@ jobs:
       - name: installing code
         uses: actions/checkout@v7
       - name: custom actions calling
-        uses: ./.github/workflows/action.yml
+        uses: ./.github/actions/my-actions/action.yml
       # - name: installing node
       #   uses: actions/setup-node@v4
       #   with:
