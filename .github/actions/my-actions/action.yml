@@ -32,3 +32,4 @@ runs:
     shell: bash
   - name: Deployment info
     run: echo "${{inputs.input-01}}"
+    shell: bash
