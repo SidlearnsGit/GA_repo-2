@@ -25,11 +25,17 @@ jobs:
       - name: installing code
         uses: actions/checkout@v7
       - name: custom actions calling here
+        id: output-cache
         uses: ./.github/actions/my-actions
+        with:
+          input-01: AI_is-better-than-all-of-us
+          input-02: false 
       - name: build application
         run: npm run build
       - name: final output
-        run: echo "Deployment successful"
+        run: |
+          echo "Got it, buddy!"
+          echo "${{steps.output-cache.outputs.output-name}}"
       - name: get workflow context
         run: echo "${{ toJSON(github) }}"
       - name: get job context
