@@ -9,7 +9,10 @@ input-02:
   description: passing imputs to action workflow to print the info
   required: false
   type: string
-
+outputs:
+ output-name:
+  description: using outputs in workflow.
+  value: ${{steps.deploy-id.outputs.output-use}}
 runs:
  using: 'composite'
  steps:
@@ -31,5 +34,8 @@ runs:
     run: npm test
     shell: bash
   - name: Deployment info
-    run: echo "${{inputs.input-01}}"
+    id: deploy-id
+    run: |
+      echo "${{inputs.input-01}}"
+      echo "output-use="${{inputs.input-01}}"" >> "$GITHUB_OUTPUT"
     shell: bash

@@ -7,12 +7,15 @@ jobs:
       - name: installing code
         uses: actions/checkout@v7
       - name: custom actions calling here
+        id: output-cache
         uses: ./.github/actions/my-actions
         with:
           input-01: this_action_workflow_succeeded
           input-02: false 
       - name: final output
-        run: echo "Deployment successful"
+        run: |
+          echo "Deployment successful"
+          echo "${{steps.output-cache.outputs.output-name}}"
       - name: get job context
         run: echo "${{ toJSON(job) }}"
   build:
