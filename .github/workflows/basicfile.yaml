@@ -4,16 +4,18 @@ jobs:
   test:  
     runs-on: ubuntu-latest
     steps:
-      - name: installing code
-        uses: actions/checkout@v7
-      - name: installing node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - name: installing dependencies
-        run: npm ci
-      - name: run tests
-        run: npm test
+      - name: custom actions calling
+        uses: ./.github/workflows/action.yml
+      # - name: installing code
+      #   uses: actions/checkout@v7
+      # - name: installing node
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 24
+      # - name: installing dependencies
+      #   run: npm ci
+      # - name: run tests
+      #   run: npm test
       # - name: build application
       #   run: npm run build
       - name: final output

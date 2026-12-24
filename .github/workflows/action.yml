@@ -1,0 +1,24 @@
+name: custom actions workflow
+description: creating this workflow to design custom workflows
+runs:
+  using: 'composite'
+steps:
+  - name: get code
+    uses: actions/checkout@v7
+  - name: installing node
+    uses: actions/setup-node@v4
+    with:
+      node-version: 24
+  - name: dependency caching
+    id: cache-id
+    uses: actions/cache@v4
+    with:
+      path: node_modules
+      key: node_modules-${{hashfiles('**/package-lock.json')}}
+  - name: installing dependencies
+    if: ${{steps.cache-id.outputs.cache-hit != 'true'}}
+    run: npm ci
+    shell: bash
+  - name: run tests
+    run: npm test
+    shell: bash
