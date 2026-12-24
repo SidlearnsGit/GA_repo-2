@@ -3,8 +3,6 @@ description: creating this workflow to design custom workflows
 runs:
  using: 'composite'
  steps:
-  - name: get code
-    uses: actions/checkout@v7
   - name: installing node
     uses: actions/setup-node@v4
     with:
