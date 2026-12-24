@@ -1,5 +1,15 @@
 name: custom actions workflow
 description: creating this workflow to design custom workflows
+inputs:   
+ input-01: 
+  description: passing imputs to action workflow to print the info
+  required: false
+  type: string
+input-02: 
+  description: passing imputs to action workflow to print the info
+  required: false
+  type: string
+
 runs:
  using: 'composite'
  steps:
@@ -14,9 +24,11 @@ runs:
       path: node_modules
       key: node_modules-${{hashfiles('**/package-lock.json')}}
   - name: installing dependencies
-    if: ${{steps.cache-id.outputs.cache-hit != 'true'}}
+    if: ${{steps.cache-id.outputs.cache-hit != 'true' || inputs.input-02 != 'false' }}
     run: npm ci
     shell: bash
   - name: run tests
     run: npm test
     shell: bash
+  - name: Deployment info
+    run: echo "${{inputs.input-01}}"
