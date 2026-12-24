@@ -1,8 +1,8 @@
 name: custom actions workflow
 description: creating this workflow to design custom workflows
 runs:
-  using: 'composite'
-steps:
+ using: 'composite'
+ steps:
   - name: get code
     uses: actions/checkout@v7
   - name: installing node
