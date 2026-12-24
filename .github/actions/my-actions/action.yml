@@ -37,5 +37,5 @@ runs:
     id: deploy-id
     run: |
       echo "${{inputs.input-01}}"
-      echo "output-use="${{inputs.input-01}}"" >> "$GITHUB_OUTPUT"
+      echo "output-use=${{inputs.input-01}}" >> "$GITHUB_OUTPUT"
     shell: bash
